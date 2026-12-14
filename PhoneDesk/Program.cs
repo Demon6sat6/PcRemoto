@@ -47,6 +47,16 @@ app.MapGet("/api/pairing", (HttpContext context) =>
     });
 });
 
+app.MapGet("/api/displays", (HttpContext context) =>
+{
+    if (!IPAddress.IsLoopback(context.Connection.RemoteIpAddress!))
+    {
+        return Results.Forbid();
+    }
+
+    return Results.Ok(DisplayManager.GetDisplays());
+});
+
 app.MapGet("/signal", async (HttpContext context) =>
 {
     if (!context.WebSockets.IsWebSocketRequest)
@@ -428,7 +438,7 @@ internal static class NativeInput
         switch (type)
         {
             case "move":
-                Move(Number(root, "x"), Number(root, "y"));
+                Move(Number(root, "x"), Number(root, "y"), root.GetPropertyOrDefault("display"));
                 break;
             case "button":
                 Button(root.GetPropertyOrDefault("button"), root.TryGetProperty("down", out var down) && down.ValueKind == JsonValueKind.True);
@@ -452,8 +462,23 @@ internal static class NativeInput
             : 0;
     }
 
-    private static void Move(double x, double y)
+    private static void Move(double x, double y, string displayId)
     {
+        if (!string.IsNullOrEmpty(displayId))
+        {
+            var display = DisplayManager.GetDisplays()
+                .FirstOrDefault(item => string.Equals(item.Id, displayId, StringComparison.OrdinalIgnoreCase));
+            if (display is null)
+            {
+                return;
+            }
+
+            SetCursorPos(
+                display.X + (int)Math.Round(Math.Clamp(x, 0, 1) * (display.Width - 1)),
+                display.Y + (int)Math.Round(Math.Clamp(y, 0, 1) * (display.Height - 1)));
+            return;
+        }
+
         var width = GetSystemMetrics(0);
         var height = GetSystemMetrics(1);
         if (width > 0 && height > 0)

@@ -47,6 +47,10 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .label { display: block; margin-bottom: 8px; color: #99a5b7; font-size: 13px; }
 .pairing strong { overflow-wrap: anywhere; }
 .code { font: 800 32px ui-monospace, monospace; letter-spacing: .16em; color: #9db1ff; }
+.display-card { margin: 18px 0; padding: 18px; border-radius: 12px; background: #11151d; }
+.display-card label { display: block; margin-bottom: 8px; color: #eef2f8; font-weight: 700; }
+.display-card select { width: 100%; min-height: 44px; border: 1px solid #384256; border-radius: 10px; padding: 8px 12px; background: #191e28; color: #eef2f8; font: inherit; }
+.display-card p { margin-bottom: 0; }
 .control-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 24px 0; }
 .control-card p { margin: 4px 0 0; font-size: 14px; }
 video { display: block; width: 100%; max-height: 58vh; background: #080a0e; border-radius: 12px; object-fit: contain; }

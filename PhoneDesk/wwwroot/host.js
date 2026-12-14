@@ -3,6 +3,8 @@ const shareButton = document.getElementById("shareButton");
 const stopButton = document.getElementById("stopButton");
 const controlButton = document.getElementById("controlButton");
 const preview = document.getElementById("preview");
+const displayTarget = document.getElementById("displayTarget");
+const displayHelp = document.getElementById("displayHelp");
 let pairingCode = "";
 let screenStream;
 let signalSocket;
@@ -18,6 +20,33 @@ async function loadPairing() {
   pairingCode = data.code;
   document.getElementById("pairCode").textContent = data.code;
   document.getElementById("phoneUrl").textContent = data.phoneUrl ?? "No se detectó una dirección Wi‑Fi.";
+}
+
+async function loadDisplays() {
+  const response = await fetch("/api/displays");
+  if (!response.ok) throw new Error("No se pudieron detectar las pantallas de Windows.");
+
+  const displays = await response.json();
+  displayTarget.replaceChildren();
+  for (const [index, display] of displays.entries()) {
+    const option = document.createElement("option");
+    option.value = display.id;
+    option.textContent = `Pantalla ${index + 1} · ${display.isPrimary ? "principal" : "extendida"} · ${display.width} × ${display.height} (${display.id})`;
+    displayTarget.append(option);
+  }
+
+  if (displays.length === 0) {
+    displayTarget.disabled = true;
+    displayHelp.textContent = "Windows no informa pantallas activas.";
+    return;
+  }
+
+  const preferred = displays.find(display => !display.isPrimary) ?? displays[0];
+  displayTarget.value = preferred.id;
+  displayTarget.disabled = displays.length < 2;
+  displayHelp.textContent = displays.length < 2
+    ? "Solo hay una pantalla activa. Para extender el escritorio al teléfono, instala un driver de pantalla virtual, añade una pantalla y recarga esta página."
+    : "Elige la pantalla virtual y selecciona esa misma pantalla cuando Windows pregunte qué compartir.";
 }
 
 function socketUrl(path) {
@@ -44,7 +73,11 @@ async function startSharing() {
       };
       channel.onmessage = message => {
         if (controlEnabled && inputSocket?.readyState === WebSocket.OPEN) {
-          inputSocket.send(message.data);
+          const controlMessage = JSON.parse(message.data);
+          if (controlMessage.type === "move") {
+            controlMessage.display = displayTarget.value;
+          }
+          inputSocket.send(JSON.stringify(controlMessage));
         }
       };
       channel.onclose = () => setControl(false);
@@ -135,4 +168,8 @@ stopButton.addEventListener("click", stopSharing);
 loadPairing().catch(error => {
   document.getElementById("phoneUrl").textContent = error.message;
   statusLabel.textContent = "No se pudo iniciar";
+});
+loadDisplays().catch(error => {
+  displayTarget.disabled = true;
+  displayHelp.textContent = error.message;
 });

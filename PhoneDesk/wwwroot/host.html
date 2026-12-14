@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PhoneDesk · PC</title>
-  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/app.css?v=2">
 </head>
 <body>
   <main class="panel wide">
     <p class="eyebrow">PHONE DESK · PC</p>
     <h1>Conectar tu teléfono</h1>
-    <p>Abre esta dirección en el celular y escribe el código que aparece aquí.</p>
+    <p>Conecta el teléfono a una pantalla de Windows, o úsalo para ver y controlar la pantalla compartida.</p>
     <section class="pairing">
       <div>
         <span class="label">Dirección del teléfono</span>
@@ -21,11 +21,19 @@
         <strong class="code" id="pairCode">······</strong>
       </div>
     </section>
+    <section class="display-card">
+      <label for="displayTarget">Pantalla que verá y controlará el celular</label>
+      <select id="displayTarget" disabled>
+        <option>Cargando pantallas…</option>
+      </select>
+      <p class="small" id="displayHelp">Para usar una pantalla extendida, instala una pantalla virtual en Windows y elige aquí esa pantalla.</p>
+      <a href="https://github.com/VirtualDrivers/Virtual-Display-Driver/releases/latest" target="_blank" rel="noopener noreferrer">Obtener driver virtual firmado para Windows</a>
+    </section>
     <div class="actions">
       <button class="primary" id="shareButton">Compartir pantalla</button>
       <button class="secondary" id="stopButton" disabled>Detener</button>
     </div>
-    <p class="notice">Al compartir, selecciona la pantalla principal completa. El video y los controles remotos están cifrados por WebRTC; el emparejamiento usa la red local.</p>
+    <p class="notice">En el selector de Windows, comparte la misma pantalla que elegiste arriba. El video y los controles remotos usan WebRTC cifrado; el emparejamiento usa la red local.</p>
     <section class="control-card">
       <div>
         <strong>Permiso de control</strong>
@@ -35,6 +43,6 @@
     </section>
     <video id="preview" autoplay muted playsinline></video>
   </main>
-  <script src="/host.js"></script>
+  <script src="/host.js?v=2"></script>
 </body>
 </html>
