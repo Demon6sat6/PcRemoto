@@ -32,6 +32,7 @@ async function connect() {
   connectButton.disabled = true;
   statusLabel.textContent = "Conectando…";
   peer = new RTCPeerConnection({ iceServers: [] });
+  peer.addTransceiver("video", { direction: "recvonly" });
   peer.ontrack = event => {
     video.srcObject = event.streams[0];
     connectCard.classList.add("hidden");
