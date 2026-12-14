@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>PhoneDesk · Teléfono</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="phone">
+  <main class="phone-shell">
+    <header class="phone-header">
+      <div><p class="eyebrow">PHONE DESK</p><strong id="phoneStatus" role="status">Conectar al PC</strong></div>
+      <button class="icon-button" id="keyboardToggle" aria-label="Mostrar teclado" disabled>⌨</button>
+    </header>
+    <section class="connect-card" id="connectCard">
+      <label for="pairInput">Código mostrado en el PC</label>
+      <input id="pairInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+      <button class="primary" id="connectButton">Conectar</button>
+      <p class="small">El teléfono y el PC deben estar en la misma red Wi‑Fi.</p>
+    </section>
+    <section class="remote-view hidden" id="remoteView">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <div class="phone-controls">
+        <button class="secondary" id="rightClick">Clic derecho</button>
+        <button class="secondary" id="escapeKey">Esc</button>
+      </div>
+      <div class="typing-row">
+        <input id="textInput" class="text-input" type="text" autocomplete="off" placeholder="Escribe aquí y pulsa Enviar" disabled>
+        <button class="primary" id="textSend" disabled>Enviar</button>
+      </div>
+      <div class="key-row">
+        <button class="key" data-key="Tab">Tab</button>
+        <button class="key" data-key="Control">Ctrl</button>
+        <button class="key" data-key="Alt">Alt</button>
+        <button class="key" data-key="Enter">Enter</button>
+        <button class="key" data-key="Backspace">⌫</button>
+      </div>
+    </section>
+  </main>
+  <script src="/phone.js"></script>
+</body>
+</html>

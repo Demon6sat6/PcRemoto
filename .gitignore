@@ -1,0 +1,6 @@
+.claude/
+**/bin/
+**/obj/
+**/.gradle/
+**/build/
+**/local.properties

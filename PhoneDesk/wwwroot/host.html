@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhoneDesk · PC</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="panel wide">
+    <p class="eyebrow">PHONE DESK · PC</p>
+    <h1>Conectar tu teléfono</h1>
+    <p>Abre esta dirección en el celular y escribe el código que aparece aquí.</p>
+    <section class="pairing">
+      <div>
+        <span class="label">Dirección del teléfono</span>
+        <strong id="phoneUrl">Buscando la dirección de red…</strong>
+      </div>
+      <div>
+        <span class="label">Código de conexión</span>
+        <strong class="code" id="pairCode">······</strong>
+      </div>
+    </section>
+    <div class="actions">
+      <button class="primary" id="shareButton">Compartir pantalla</button>
+      <button class="secondary" id="stopButton" disabled>Detener</button>
+    </div>
+    <p class="notice">Al compartir, selecciona la pantalla principal completa. El video y los controles remotos están cifrados por WebRTC; el emparejamiento usa la red local.</p>
+    <section class="control-card">
+      <div>
+        <strong>Permiso de control</strong>
+        <p id="connectionStatus" role="status">Sin teléfono conectado</p>
+      </div>
+      <button class="secondary" id="controlButton" disabled>Control desactivado</button>
+    </section>
+    <video id="preview" autoplay muted playsinline></video>
+  </main>
+  <script src="/host.js"></script>
+</body>
+</html>
